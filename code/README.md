@@ -30,9 +30,22 @@ Run from the project root directory:
 .\.venv\Scripts\python code\make_class4_plots.py
 ```
 
+## Exact Run Commands (Class 5 — Active Learning: First Research Results)
+
+Run from the project root directory (reuses `results/locked_split_indices.json` and `results/baseline_summary.json`):
+
+```powershell
+# 4. Active Learning experiments: Random vs. Entropy, Margin, and QBC (LogReg + RF + MLP) across 5 locked seeds
+.\.venv\Scripts\python code\run_active_learning.py
+
+# 5. Generate Class 5 plots for the presentation
+.\.venv\Scripts\python code\make_class5_plots.py
+```
+
 ## Saved Outputs (`results/`)
 
 - `locked_split_indices.json` — Frozen 75% training pool (989 rows) / 25% test set (330 rows), stratified (`split_seed=42`).
 - `data_audit_report.json`, `data_audit_summary.csv`, `data_audit_feature_power.csv` — Data quality, anomaly counts, and training-only univariate feature power.
-- `baseline_full_data_raw.csv`, `baseline_learning_curves_raw.csv`, `baseline_learning_curves_summary.csv`, `baseline_summary.json` — Raw per-seed metrics, aggregated learning curves (`mean ± std`), AULC, labels-to-95%, confusion matrices, environment versions, and runtime.
-- `plots/` — Publication-ready PNG figures embedded in `prezentacja.html`.
+- `baseline_full_data_raw.csv`, `baseline_learning_curves_raw.csv`, `baseline_learning_curves_summary.csv`, `baseline_summary.json` — Class 4 raw per-seed metrics, aggregated learning curves (`mean ± std`), AULC, labels-to-95%, confusion matrices, environment versions, and runtime.
+- `al_learning_curves_raw.csv`, `al_learning_curves_summary.csv`, `al_query_diagnostics_raw.csv`, `al_summary.json` — Class 5 per-seed learning curves for all 4 strategies (`RandomSampling`, `EntropySampling`, `MarginSampling`, `QBC`), paired AULC gains and t-tests vs. Random, saved-label percentages, outlier query counts, boundary-distance diagnostics, and runtime.
+- `plots/` — Publication-ready PNG figures (`fig1`–`fig3` for Class 4, `fig4`–`fig6` for Class 5) embedded in `prezentacja.html`.

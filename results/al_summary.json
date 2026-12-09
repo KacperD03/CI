@@ -1,0 +1,940 @@
+{
+  "protocol": {
+    "dataset": "Heart Attack.csv",
+    "n_train_pool": 989,
+    "n_test_locked": 330,
+    "seeds": [
+      42,
+      100,
+      2026,
+      7,
+      99
+    ],
+    "initial_labels": 20,
+    "step_size": 10,
+    "max_budget": 300,
+    "n_steps": 29,
+    "strategies": [
+      "RandomSampling",
+      "EntropySampling",
+      "MarginSampling",
+      "QBC"
+    ],
+    "qbc_committee": [
+      "LogisticRegression(max_iter=1000)",
+      "RandomForestClassifier(n_estimators=100, n_jobs=1)",
+      "MLPClassifier(hidden_layer_sizes=(32, 16), max_iter=500)"
+    ],
+    "qbc_disagreement": "Average KL divergence to committee consensus (Settles 2010, Sec. 3.2)",
+    "zero_leakage": "StandardScaler fitted strictly inside sklearn Pipeline on current L_t"
+  },
+  "pool_reference_stats": {
+    "n_1111_in_pool": 3,
+    "n_bp_err_in_pool": 9,
+    "n_any_anom_in_pool": 17,
+    "troponin_std_full_pool": 1.258015227301696,
+    "troponin_q95_full_pool": 2.2659999999999947,
+    "kcm_std_full_pool": 42.43048097462456,
+    "kcm_q95_full_pool": 50.46
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit_learn": "1.9.1",
+    "runtime_seconds": 243.418
+  },
+  "full_data_upper_bound": {
+    "LogisticRegression": {
+      "n_labels": 989,
+      "accuracy_mean": 0.7666666666666667,
+      "accuracy_std": 0.0,
+      "macro_f1_mean": 0.7539578794480755,
+      "macro_f1_std": 0.0,
+      "roc_auc_mean": 0.8685078158333657,
+      "roc_auc_std": 0.0,
+      "pos_recall_mean": 0.8078817733990148,
+      "neg_recall_mean": 0.7007874015748031,
+      "target_95_accuracy": 0.7283333333333334,
+      "target_95_macro_f1": 0.7162599854756716
+    },
+    "RandomForest": {
+      "n_labels": 989,
+      "accuracy_mean": 0.9757575757575758,
+      "accuracy_std": 1.2412670766236366e-16,
+      "macro_f1_mean": 0.9745458752747889,
+      "macro_f1_std": 0.0,
+      "roc_auc_mean": 0.9939180016291067,
+      "roc_auc_std": 0.0009507673047964324,
+      "pos_recall_mean": 0.9704433497536946,
+      "neg_recall_mean": 0.984251968503937,
+      "target_95_accuracy": 0.926969696969697,
+      "target_95_macro_f1": 0.9258185815110493
+    }
+  },
+  "results": {
+    "LogisticRegression": {
+      "RandomSampling": {
+        "aulc_macro_f1_per_seed": [
+          0.679589,
+          0.738967,
+          0.665387,
+          0.713626,
+          0.730149
+        ],
+        "aulc_macro_f1_mean": 0.7055436990181697,
+        "aulc_macro_f1_std": 0.031914193899477146,
+        "aulc_accuracy_mean": 0.7212554112554113,
+        "aulc_accuracy_std": 0.03226713497614834,
+        "delta_aulc_vs_random_per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "delta_aulc_vs_random_mean": 0.0,
+        "delta_aulc_vs_random_std": 0.0,
+        "paired_ttest_aulc_t": null,
+        "paired_ttest_aulc_p": null,
+        "seed_wins_aulc_vs_random": 0,
+        "labels_to_95_macro_f1_per_seed": [
+          150,
+          30,
+          230,
+          150,
+          30
+        ],
+        "labels_to_95_macro_f1_mean": 118.0,
+        "labels_to_95_macro_f1_std": 86.7179335547152,
+        "labels_to_95_accuracy_per_seed": [
+          190,
+          30,
+          230,
+          150,
+          30
+        ],
+        "labels_to_95_accuracy_mean": 126.0,
+        "labels_to_95_accuracy_std": 92.0869154657707,
+        "saved_labels_pct_vs_random": 0.0,
+        "seed_strict_wins_lbl95": 0,
+        "seed_wins_or_ties_lbl95": 0,
+        "macro_f1_at_budget": {
+          "20": [
+            0.6245178328267619,
+            0.026359937821978822
+          ],
+          "40": [
+            0.6596588647403272,
+            0.07990240998703026
+          ],
+          "60": [
+            0.6594584249524214,
+            0.06718053982660313
+          ],
+          "100": [
+            0.6805511348590171,
+            0.038068524207934766
+          ],
+          "200": [
+            0.7376058401651759,
+            0.027837142824031054
+          ],
+          "300": [
+            0.7476739938367503,
+            0.018556201033703264
+          ]
+        },
+        "confusion_matrix_100_mean": [
+          [
+            73.8,
+            53.2
+          ],
+          [
+            45.4,
+            157.6
+          ]
+        ],
+        "confusion_matrix_300_mean": [
+          [
+            90.4,
+            36.6
+          ],
+          [
+            42.8,
+            160.2
+          ]
+        ],
+        "diagnostics": {
+          "n_1111_at_60_mean": 0.4,
+          "n_1111_at_100_mean": 0.4,
+          "n_1111_at_300_mean": 0.6,
+          "n_bp_err_at_100_mean": 1.0,
+          "n_any_anom_at_100_mean": 2.0,
+          "n_any_anom_at_300_mean": 5.8,
+          "pos_frac_at_100_mean": 0.5959999999999999,
+          "pos_frac_at_300_mean": 0.5980000000000001,
+          "early_boundary_dist_mean": 0.23268575211682738,
+          "troponin_std_at_300_mean": 1.2458925660574283,
+          "troponin_q95_at_300_mean": 1.9654000000000011,
+          "kcm_std_at_300_mean": 41.936927609986206,
+          "kcm_q95_at_300_mean": 62.00770000000007
+        }
+      },
+      "EntropySampling": {
+        "aulc_macro_f1_per_seed": [
+          0.830228,
+          0.868644,
+          0.795671,
+          0.844849,
+          0.876091
+        ],
+        "aulc_macro_f1_mean": 0.843096641508587,
+        "aulc_macro_f1_std": 0.03224578019057945,
+        "aulc_accuracy_mean": 0.8490476190476193,
+        "aulc_accuracy_std": 0.030515776846899656,
+        "delta_aulc_vs_random_per_seed": [
+          0.15064,
+          0.129677,
+          0.130284,
+          0.131222,
+          0.145942
+        ],
+        "delta_aulc_vs_random_mean": 0.13755294249041733,
+        "delta_aulc_vs_random_std": 0.009957262205075609,
+        "paired_ttest_aulc_t": 30.889789138716047,
+        "paired_ttest_aulc_p": 6.544300326959775e-06,
+        "seed_wins_aulc_vs_random": 5,
+        "labels_to_95_macro_f1_per_seed": [
+          80,
+          30,
+          110,
+          50,
+          40
+        ],
+        "labels_to_95_macro_f1_mean": 62.0,
+        "labels_to_95_macro_f1_std": 32.71085446759225,
+        "labels_to_95_accuracy_per_seed": [
+          80,
+          30,
+          120,
+          60,
+          40
+        ],
+        "labels_to_95_accuracy_mean": 66.0,
+        "labels_to_95_accuracy_std": 35.77708763999664,
+        "saved_labels_pct_vs_random": 47.46,
+        "seed_strict_wins_lbl95": 3,
+        "seed_wins_or_ties_lbl95": 4,
+        "macro_f1_at_budget": {
+          "20": [
+            0.6245178328267619,
+            0.026359937821978822
+          ],
+          "40": [
+            0.6911882903390704,
+            0.06385052294822574
+          ],
+          "60": [
+            0.7319757798481759,
+            0.07636873584197953
+          ],
+          "100": [
+            0.785295313099868,
+            0.05764370181529675
+          ],
+          "200": [
+            0.901062148029825,
+            0.017691893581461404
+          ],
+          "300": [
+            0.935951181319133,
+            0.008152846106039143
+          ]
+        },
+        "confusion_matrix_100_mean": [
+          [
+            95.8,
+            31.2
+          ],
+          [
+            36.2,
+            166.8
+          ]
+        ],
+        "confusion_matrix_300_mean": [
+          [
+            120.2,
+            6.8
+          ],
+          [
+            13.4,
+            189.6
+          ]
+        ],
+        "diagnostics": {
+          "n_1111_at_60_mean": 0.2,
+          "n_1111_at_100_mean": 0.2,
+          "n_1111_at_300_mean": 0.6,
+          "n_bp_err_at_100_mean": 0.8,
+          "n_any_anom_at_100_mean": 1.6,
+          "n_any_anom_at_300_mean": 6.8,
+          "pos_frac_at_100_mean": 0.556,
+          "pos_frac_at_300_mean": 0.5326666666666667,
+          "early_boundary_dist_mean": 0.003463051310260859,
+          "troponin_std_at_300_mean": 0.1411861819130948,
+          "troponin_q95_at_300_mean": 0.07958000000000008,
+          "kcm_std_at_300_mean": 10.48054479230969,
+          "kcm_q95_at_300_mean": 10.247800000000007
+        }
+      },
+      "MarginSampling": {
+        "aulc_macro_f1_per_seed": [
+          0.830228,
+          0.868644,
+          0.795671,
+          0.844849,
+          0.876091
+        ],
+        "aulc_macro_f1_mean": 0.843096641508587,
+        "aulc_macro_f1_std": 0.03224578019057945,
+        "aulc_accuracy_mean": 0.8490476190476193,
+        "aulc_accuracy_std": 0.030515776846899656,
+        "delta_aulc_vs_random_per_seed": [
+          0.15064,
+          0.129677,
+          0.130284,
+          0.131222,
+          0.145942
+        ],
+        "delta_aulc_vs_random_mean": 0.13755294249041733,
+        "delta_aulc_vs_random_std": 0.009957262205075609,
+        "paired_ttest_aulc_t": 30.889789138716047,
+        "paired_ttest_aulc_p": 6.544300326959775e-06,
+        "seed_wins_aulc_vs_random": 5,
+        "labels_to_95_macro_f1_per_seed": [
+          80,
+          30,
+          110,
+          50,
+          40
+        ],
+        "labels_to_95_macro_f1_mean": 62.0,
+        "labels_to_95_macro_f1_std": 32.71085446759225,
+        "labels_to_95_accuracy_per_seed": [
+          80,
+          30,
+          120,
+          60,
+          40
+        ],
+        "labels_to_95_accuracy_mean": 66.0,
+        "labels_to_95_accuracy_std": 35.77708763999664,
+        "saved_labels_pct_vs_random": 47.46,
+        "seed_strict_wins_lbl95": 3,
+        "seed_wins_or_ties_lbl95": 4,
+        "macro_f1_at_budget": {
+          "20": [
+            0.6245178328267619,
+            0.026359937821978822
+          ],
+          "40": [
+            0.6911882903390704,
+            0.06385052294822574
+          ],
+          "60": [
+            0.7319757798481759,
+            0.07636873584197953
+          ],
+          "100": [
+            0.785295313099868,
+            0.05764370181529675
+          ],
+          "200": [
+            0.901062148029825,
+            0.017691893581461404
+          ],
+          "300": [
+            0.935951181319133,
+            0.008152846106039143
+          ]
+        },
+        "confusion_matrix_100_mean": [
+          [
+            95.8,
+            31.2
+          ],
+          [
+            36.2,
+            166.8
+          ]
+        ],
+        "confusion_matrix_300_mean": [
+          [
+            120.2,
+            6.8
+          ],
+          [
+            13.4,
+            189.6
+          ]
+        ],
+        "diagnostics": {
+          "n_1111_at_60_mean": 0.2,
+          "n_1111_at_100_mean": 0.2,
+          "n_1111_at_300_mean": 0.6,
+          "n_bp_err_at_100_mean": 0.8,
+          "n_any_anom_at_100_mean": 1.6,
+          "n_any_anom_at_300_mean": 6.8,
+          "pos_frac_at_100_mean": 0.556,
+          "pos_frac_at_300_mean": 0.5326666666666667,
+          "early_boundary_dist_mean": 0.003463051310260859,
+          "troponin_std_at_300_mean": 0.1411861819130948,
+          "troponin_q95_at_300_mean": 0.07958000000000008,
+          "kcm_std_at_300_mean": 10.48054479230969,
+          "kcm_q95_at_300_mean": 10.247800000000007
+        }
+      },
+      "QBC": {
+        "aulc_macro_f1_per_seed": [
+          0.685829,
+          0.845492,
+          0.729125,
+          0.808648,
+          0.770181
+        ],
+        "aulc_macro_f1_mean": 0.7678546856369526,
+        "aulc_macro_f1_std": 0.06309761755453583,
+        "aulc_accuracy_mean": 0.7954437229437229,
+        "aulc_accuracy_std": 0.05172177167105394,
+        "delta_aulc_vs_random_per_seed": [
+          0.00624,
+          0.106524,
+          0.063737,
+          0.095021,
+          0.040032
+        ],
+        "delta_aulc_vs_random_mean": 0.06231098661878294,
+        "delta_aulc_vs_random_std": 0.040826252254730744,
+        "paired_ttest_aulc_t": 3.412794320559594,
+        "paired_ttest_aulc_p": 0.026958043260961254,
+        "seed_wins_aulc_vs_random": 5,
+        "labels_to_95_macro_f1_per_seed": [
+          60,
+          50,
+          30,
+          50,
+          40
+        ],
+        "labels_to_95_macro_f1_mean": 46.0,
+        "labels_to_95_macro_f1_std": 11.40175425099138,
+        "labels_to_95_accuracy_per_seed": [
+          60,
+          50,
+          50,
+          50,
+          40
+        ],
+        "labels_to_95_accuracy_mean": 50.0,
+        "labels_to_95_accuracy_std": 7.0710678118654755,
+        "saved_labels_pct_vs_random": 61.02,
+        "seed_strict_wins_lbl95": 3,
+        "seed_wins_or_ties_lbl95": 3,
+        "macro_f1_at_budget": {
+          "20": [
+            0.6245178328267619,
+            0.026359937821978822
+          ],
+          "40": [
+            0.664939702896951,
+            0.04002676619395408
+          ],
+          "60": [
+            0.6878882885240155,
+            0.08848242407162735
+          ],
+          "100": [
+            0.768288277797916,
+            0.05673472715068895
+          ],
+          "200": [
+            0.8149577915420794,
+            0.09288355214613903
+          ],
+          "300": [
+            0.8431593774944771,
+            0.139777056386686
+          ]
+        },
+        "confusion_matrix_100_mean": [
+          [
+            84.2,
+            42.8
+          ],
+          [
+            26.6,
+            176.4
+          ]
+        ],
+        "confusion_matrix_300_mean": [
+          [
+            98.6,
+            28.4
+          ],
+          [
+            16.4,
+            186.6
+          ]
+        ],
+        "diagnostics": {
+          "n_1111_at_60_mean": 1.8,
+          "n_1111_at_100_mean": 2.6,
+          "n_1111_at_300_mean": 2.6,
+          "n_bp_err_at_100_mean": 2.0,
+          "n_any_anom_at_100_mean": 5.6,
+          "n_any_anom_at_300_mean": 11.0,
+          "pos_frac_at_100_mean": 0.5760000000000001,
+          "pos_frac_at_300_mean": 0.5433333333333333,
+          "early_boundary_dist_mean": 0.1813344852960828,
+          "troponin_std_at_300_mean": 0.39976331621017136,
+          "troponin_q95_at_300_mean": 0.23498000000000013,
+          "kcm_std_at_300_mean": 40.93941297136347,
+          "kcm_q95_at_300_mean": 46.727400000000046
+        }
+      }
+    },
+    "RandomForest": {
+      "RandomSampling": {
+        "aulc_macro_f1_per_seed": [
+          0.949382,
+          0.967361,
+          0.941274,
+          0.94371,
+          0.969001
+        ],
+        "aulc_macro_f1_mean": 0.9541454569918226,
+        "aulc_macro_f1_std": 0.01315873057784114,
+        "aulc_accuracy_mean": 0.9562878787878788,
+        "aulc_accuracy_std": 0.01254754502418971,
+        "delta_aulc_vs_random_per_seed": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "delta_aulc_vs_random_mean": 0.0,
+        "delta_aulc_vs_random_std": 0.0,
+        "paired_ttest_aulc_t": null,
+        "paired_ttest_aulc_p": null,
+        "seed_wins_aulc_vs_random": 0,
+        "labels_to_95_macro_f1_per_seed": [
+          80,
+          40,
+          70,
+          70,
+          30
+        ],
+        "labels_to_95_macro_f1_mean": 58.0,
+        "labels_to_95_macro_f1_std": 21.6794833886788,
+        "labels_to_95_accuracy_per_seed": [
+          60,
+          40,
+          70,
+          70,
+          30
+        ],
+        "labels_to_95_accuracy_mean": 54.0,
+        "labels_to_95_accuracy_std": 18.16590212458495,
+        "saved_labels_pct_vs_random": 0.0,
+        "seed_strict_wins_lbl95": 0,
+        "seed_wins_or_ties_lbl95": 0,
+        "macro_f1_at_budget": {
+          "20": [
+            0.7999122690486812,
+            0.0642670736979876
+          ],
+          "40": [
+            0.8967764269765318,
+            0.046841463674826486
+          ],
+          "60": [
+            0.9357805687341681,
+            0.03190550341199193
+          ],
+          "100": [
+            0.9583166185692729,
+            0.013862571975586643
+          ],
+          "200": [
+            0.9713955466264101,
+            0.00442146737381327
+          ],
+          "300": [
+            0.9739206632054446,
+            0.0034412205731685634
+          ]
+        },
+        "confusion_matrix_100_mean": [
+          [
+            124.8,
+            2.2
+          ],
+          [
+            11.0,
+            192.0
+          ]
+        ],
+        "confusion_matrix_300_mean": [
+          [
+            125.0,
+            2.0
+          ],
+          [
+            6.2,
+            196.8
+          ]
+        ],
+        "diagnostics": {
+          "n_1111_at_60_mean": 0.4,
+          "n_1111_at_100_mean": 0.4,
+          "n_1111_at_300_mean": 0.6,
+          "n_bp_err_at_100_mean": 1.0,
+          "n_any_anom_at_100_mean": 2.0,
+          "n_any_anom_at_300_mean": 5.8,
+          "pos_frac_at_100_mean": 0.5959999999999999,
+          "pos_frac_at_300_mean": 0.5980000000000001,
+          "early_boundary_dist_mean": 0.2557,
+          "troponin_std_at_300_mean": 1.2458925660574283,
+          "troponin_q95_at_300_mean": 1.9654000000000011,
+          "kcm_std_at_300_mean": 41.936927609986206,
+          "kcm_q95_at_300_mean": 62.00770000000007
+        }
+      },
+      "EntropySampling": {
+        "aulc_macro_f1_per_seed": [
+          0.957967,
+          0.971836,
+          0.963291,
+          0.965733,
+          0.968157
+        ],
+        "aulc_macro_f1_mean": 0.9653968440193197,
+        "aulc_macro_f1_std": 0.005216224687775274,
+        "aulc_accuracy_mean": 0.9667965367965368,
+        "aulc_accuracy_std": 0.005197003052372831,
+        "delta_aulc_vs_random_per_seed": [
+          0.008585,
+          0.004475,
+          0.022018,
+          0.022023,
+          -0.000844
+        ],
+        "delta_aulc_vs_random_mean": 0.011251387027497062,
+        "delta_aulc_vs_random_std": 0.01038349273761638,
+        "paired_ttest_aulc_t": 2.4229675765553775,
+        "paired_ttest_aulc_p": 0.07252996087011945,
+        "seed_wins_aulc_vs_random": 4,
+        "labels_to_95_macro_f1_per_seed": [
+          60,
+          30,
+          50,
+          40,
+          40
+        ],
+        "labels_to_95_macro_f1_mean": 44.0,
+        "labels_to_95_macro_f1_std": 11.40175425099138,
+        "labels_to_95_accuracy_per_seed": [
+          60,
+          30,
+          40,
+          40,
+          40
+        ],
+        "labels_to_95_accuracy_mean": 42.0,
+        "labels_to_95_accuracy_std": 10.954451150103322,
+        "saved_labels_pct_vs_random": 24.14,
+        "seed_strict_wins_lbl95": 4,
+        "seed_wins_or_ties_lbl95": 4,
+        "macro_f1_at_budget": {
+          "20": [
+            0.7999122690486812,
+            0.0642670736979876
+          ],
+          "40": [
+            0.9248062375324174,
+            0.051909517168410024
+          ],
+          "60": [
+            0.9632425775709874,
+            0.01253084442743485
+          ],
+          "100": [
+            0.9745458752747889,
+            0.0
+          ],
+          "200": [
+            0.9745458752747889,
+            0.0
+          ],
+          "300": [
+            0.9745458752747889,
+            0.0
+          ]
+        },
+        "confusion_matrix_100_mean": [
+          [
+            125.0,
+            2.0
+          ],
+          [
+            6.0,
+            197.0
+          ]
+        ],
+        "confusion_matrix_300_mean": [
+          [
+            125.0,
+            2.0
+          ],
+          [
+            6.0,
+            197.0
+          ]
+        ],
+        "diagnostics": {
+          "n_1111_at_60_mean": 0.2,
+          "n_1111_at_100_mean": 0.6,
+          "n_1111_at_300_mean": 2.0,
+          "n_bp_err_at_100_mean": 1.6,
+          "n_any_anom_at_100_mean": 3.4,
+          "n_any_anom_at_300_mean": 12.0,
+          "pos_frac_at_100_mean": 0.508,
+          "pos_frac_at_300_mean": 0.5086666666666667,
+          "early_boundary_dist_mean": 0.060650000000000016,
+          "troponin_std_at_300_mean": 0.7904022927028242,
+          "troponin_q95_at_300_mean": 0.8092800000000011,
+          "kcm_std_at_300_mean": 39.606930326154796,
+          "kcm_q95_at_300_mean": 36.70380000000002
+        }
+      },
+      "MarginSampling": {
+        "aulc_macro_f1_per_seed": [
+          0.957967,
+          0.971836,
+          0.963291,
+          0.965733,
+          0.968157
+        ],
+        "aulc_macro_f1_mean": 0.9653968440193197,
+        "aulc_macro_f1_std": 0.005216224687775274,
+        "aulc_accuracy_mean": 0.9667965367965368,
+        "aulc_accuracy_std": 0.005197003052372831,
+        "delta_aulc_vs_random_per_seed": [
+          0.008585,
+          0.004475,
+          0.022018,
+          0.022023,
+          -0.000844
+        ],
+        "delta_aulc_vs_random_mean": 0.011251387027497062,
+        "delta_aulc_vs_random_std": 0.01038349273761638,
+        "paired_ttest_aulc_t": 2.4229675765553775,
+        "paired_ttest_aulc_p": 0.07252996087011945,
+        "seed_wins_aulc_vs_random": 4,
+        "labels_to_95_macro_f1_per_seed": [
+          60,
+          30,
+          50,
+          40,
+          40
+        ],
+        "labels_to_95_macro_f1_mean": 44.0,
+        "labels_to_95_macro_f1_std": 11.40175425099138,
+        "labels_to_95_accuracy_per_seed": [
+          60,
+          30,
+          40,
+          40,
+          40
+        ],
+        "labels_to_95_accuracy_mean": 42.0,
+        "labels_to_95_accuracy_std": 10.954451150103322,
+        "saved_labels_pct_vs_random": 24.14,
+        "seed_strict_wins_lbl95": 4,
+        "seed_wins_or_ties_lbl95": 4,
+        "macro_f1_at_budget": {
+          "20": [
+            0.7999122690486812,
+            0.0642670736979876
+          ],
+          "40": [
+            0.9248062375324174,
+            0.051909517168410024
+          ],
+          "60": [
+            0.9632425775709874,
+            0.01253084442743485
+          ],
+          "100": [
+            0.9745458752747889,
+            0.0
+          ],
+          "200": [
+            0.9745458752747889,
+            0.0
+          ],
+          "300": [
+            0.9745458752747889,
+            0.0
+          ]
+        },
+        "confusion_matrix_100_mean": [
+          [
+            125.0,
+            2.0
+          ],
+          [
+            6.0,
+            197.0
+          ]
+        ],
+        "confusion_matrix_300_mean": [
+          [
+            125.0,
+            2.0
+          ],
+          [
+            6.0,
+            197.0
+          ]
+        ],
+        "diagnostics": {
+          "n_1111_at_60_mean": 0.2,
+          "n_1111_at_100_mean": 0.4,
+          "n_1111_at_300_mean": 2.2,
+          "n_bp_err_at_100_mean": 1.6,
+          "n_any_anom_at_100_mean": 3.4,
+          "n_any_anom_at_300_mean": 13.2,
+          "pos_frac_at_100_mean": 0.49800000000000005,
+          "pos_frac_at_300_mean": 0.48999999999999994,
+          "early_boundary_dist_mean": 0.056075,
+          "troponin_std_at_300_mean": 0.490149658816344,
+          "troponin_q95_at_300_mean": 0.6063600000000002,
+          "kcm_std_at_300_mean": 35.54595194048285,
+          "kcm_q95_at_300_mean": 35.84460000000007
+        }
+      },
+      "QBC": {
+        "aulc_macro_f1_per_seed": [
+          0.918843,
+          0.917101,
+          0.914518,
+          0.940728,
+          0.9393
+        ],
+        "aulc_macro_f1_mean": 0.9260979336582557,
+        "aulc_macro_f1_std": 0.012806401463792904,
+        "aulc_accuracy_mean": 0.9301190476190475,
+        "aulc_accuracy_std": 0.011945559275555113,
+        "delta_aulc_vs_random_per_seed": [
+          -0.030538,
+          -0.050261,
+          -0.026756,
+          -0.002982,
+          -0.029701
+        ],
+        "delta_aulc_vs_random_mean": -0.028047523333566925,
+        "delta_aulc_vs_random_std": 0.01682491478486574,
+        "paired_ttest_aulc_t": -3.7275772018043902,
+        "paired_ttest_aulc_p": 0.02033974782567476,
+        "seed_wins_aulc_vs_random": 0,
+        "labels_to_95_macro_f1_per_seed": [
+          150,
+          120,
+          130,
+          130,
+          30
+        ],
+        "labels_to_95_macro_f1_mean": 112.0,
+        "labels_to_95_macro_f1_std": 47.11687595755899,
+        "labels_to_95_accuracy_per_seed": [
+          100,
+          120,
+          90,
+          40,
+          30
+        ],
+        "labels_to_95_accuracy_mean": 76.0,
+        "labels_to_95_accuracy_std": 39.11521443121589,
+        "saved_labels_pct_vs_random": -93.1,
+        "seed_strict_wins_lbl95": 0,
+        "seed_wins_or_ties_lbl95": 1,
+        "macro_f1_at_budget": {
+          "20": [
+            0.7999122690486812,
+            0.0642670736979876
+          ],
+          "40": [
+            0.8913767651826152,
+            0.04607416110328005
+          ],
+          "60": [
+            0.8880620941878359,
+            0.03101795785061619
+          ],
+          "100": [
+            0.9152848793602633,
+            0.01186264322733663
+          ],
+          "200": [
+            0.9450918719030657,
+            0.015781406701203936
+          ],
+          "300": [
+            0.9636433723926006,
+            0.009795707006225163
+          ]
+        },
+        "confusion_matrix_100_mean": [
+          [
+            116.0,
+            11.0
+          ],
+          [
+            15.6,
+            187.4
+          ]
+        ],
+        "confusion_matrix_300_mean": [
+          [
+            122.6,
+            4.4
+          ],
+          [
+            7.0,
+            196.0
+          ]
+        ],
+        "diagnostics": {
+          "n_1111_at_60_mean": 1.8,
+          "n_1111_at_100_mean": 2.6,
+          "n_1111_at_300_mean": 2.6,
+          "n_bp_err_at_100_mean": 2.0,
+          "n_any_anom_at_100_mean": 5.6,
+          "n_any_anom_at_300_mean": 11.0,
+          "pos_frac_at_100_mean": 0.5760000000000001,
+          "pos_frac_at_300_mean": 0.5433333333333333,
+          "early_boundary_dist_mean": 0.28972499999999995,
+          "troponin_std_at_300_mean": 0.39976331621017136,
+          "troponin_q95_at_300_mean": 0.23498000000000013,
+          "kcm_std_at_300_mean": 40.93941297136347,
+          "kcm_q95_at_300_mean": 46.727400000000046
+        }
+      }
+    }
+  }
+}
